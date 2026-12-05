@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard-tifu",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m", "streamlit", "run", "C:/TugasAkhir/implementasi-v2/dashboard/app.py",
+        "--server.port", "8501",
+        "--server.headless", "true",
+        "--browser.gatherUsageStats", "false",
+        "--theme.base", "light",
+        "--client.toolbarMode", "minimal"
+      ],
+      "port": 8501
+    }
+  ]
+}
