@@ -1,0 +1,55 @@
+# ============================================================
+# Semua metadata Proposal Tugas Akhir
+# Edit file ini saja untuk menyesuaikan template
+# ============================================================
+
+kode-mk: "EF234702"
+
+# Istilah asing yang tidak diterjemahkan diapit garis bawah agar dicetak miring
+# sesuai pedoman ITS, contoh: _LARGE LANGUAGE MODEL_.
+judul:
+  id: "PEMODELAN FREKUENSI PEMBELIAN BERBOBOT MUSIMAN DENGAN PELABELAN PRODUK BERBASIS _LARGE LANGUAGE MODEL_ UNTUK REKOMENDASI KERANJANG BELANJA BERIKUTNYA"
+  en: "SEASONALLY WEIGHTED PURCHASE FREQUENCY MODELING WITH LARGE LANGUAGE MODEL-BASED PRODUCT LABELING FOR NEXT BASKET RECOMMENDATION"
+
+mahasiswa:
+  nama: "Rayhan Aurelia Pramana Rijal"
+  nrp: "5025231237"
+
+pembimbing:
+  nama: "Shintami Chusnul Hidayati, S.Kom., M.Sc., Ph.D."
+  nip: "1987202012004"
+
+# Kosongkan jika tidak ada ko-pembimbing. Contoh pengisian:
+# ko-pembimbing:
+#   - nama: "Nama dan gelar ko-pembimbing"
+#     nip: "NIP ko-pembimbing"
+ko-pembimbing: []
+
+penguji:
+  - nama: "<Nama dan gelar penguji>"
+    label:
+      id: "Penguji"
+      en: "Examiner 1"
+  - nama: "<Nama dan gelar penguji>"
+    label:
+      id: "Penguji"
+      en: "Examiner 2"
+
+institusi:
+  prodi:
+    id: "Program Studi S-1 Teknik Informatika"
+    en: "Undergraduate Study Program of Informatics"
+  departemen:
+    id: "Departemen Teknik Informatika"
+    en: "Department of Informatics"
+  fakultas:
+    id: "Fakultas Teknologi Elektro dan Informatika Cerdas"
+    en: "Faculty of Intelligent Electrical and Informatics Technology"
+  nama: "Institut Teknologi Sepuluh Nopember"
+  kota: "Surabaya"
+
+tahun: "2026"
+bulan:
+  id: "November"
+  en: "November"
+tanggal: "19"
