@@ -9,7 +9,7 @@
 #import "content/03-abstrak.typ": halaman-abstrak
 
 // Load metadata dari data.yaml
-#let data = yaml("data.yaml")v
+#let data = yaml("data.yaml")
 
 // Document metadata
 #set document(
