@@ -26,7 +26,7 @@
     footer: none,
     numbering: none,
   )
-  set text(font: "Trebuchet MS")
+  set text(font: ("Trebuchet MS", "Liberation Sans"))
   set par(first-line-indent: 0pt, justify: false, leading: 0.85em)
 
   // Blok atas: lambang ITS di kiri

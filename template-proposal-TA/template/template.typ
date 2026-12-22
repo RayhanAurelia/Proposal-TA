@@ -21,7 +21,8 @@
 
   // Typography
   set text(
-    font: "Times New Roman",
+    // Liberation Serif berukuran sama dengan Times New Roman, dipakai jika Times New Roman tidak terpasang.
+    font: ("Times New Roman", "Liberation Serif"),
     size: 12pt,
     lang: "id",
     hyphenate: false,

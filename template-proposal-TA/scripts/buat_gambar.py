@@ -1,4 +1,6 @@
-"""Gambar proposal: diagram alir Bab 3, contoh data mentah, dan lift bulanan tag pada Online Retail II.
+"""Gambar proposal: contoh data mentah dan lift bulanan tag pada Online Retail II.
+
+Diagram alir Bab 3 dibuat oleh scripts/gambar_alur_penelitian.py.
 
 Jalankan dari folder proposal:
     python scripts/buat_gambar.py
@@ -19,8 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyBboxPatch, Patch, Polygon, Rectangle
-from matplotlib.transforms import Bbox
+from matplotlib.patches import Patch, Rectangle
 
 AKAR = Path(__file__).resolve().parents[1]
 OUT = AKAR / "assets" / "figures"
@@ -40,117 +41,6 @@ INK, INK2, MUTED = "#0b0b0b", "#52514e", "#898781"
 GRID, AXIS = "#e1e0d9", "#c3c2b7"
 SERI = "#2a78d6"
 PITA = "#ebeae4"
-FILL = {"term": "#DCE8F5", "proc": "#FFFFFF", "dec": "#FFF2CC", "io": "#E2F0D9"}
-FS = 8.6
-
-
-# ------------------------------------------------------------------ diagram alir
-class Node:
-    def __init__(self, kind, x, y, w, h, text):
-        self.kind, self.x, self.y, self.w, self.h, self.text = kind, x, y, w, h, text
-
-    top = property(lambda s: s.y + s.h / 2)
-    bottom = property(lambda s: s.y - s.h / 2)
-    left = property(lambda s: s.x - s.w / 2)
-    right = property(lambda s: s.x + s.w / 2)
-
-
-class Diagram:
-    def __init__(self, width, height):
-        self.fig = plt.figure(figsize=(width, height))
-        self.ax = self.fig.add_axes([0, 0, 1, 1])
-        self.ax.set_xlim(0, width)
-        self.ax.set_ylim(0, height)
-        self.ax.axis("off")
-
-    def node(self, kind, x, y, w, h, text):
-        n = Node(kind, x, y, w, h, text)
-        if kind == "proc":
-            patch = Rectangle((n.left, n.bottom), w, h)
-        elif kind == "term":
-            patch = FancyBboxPatch((n.left, n.bottom), w, h, boxstyle=f"round,pad=0,rounding_size={h / 2}")
-        elif kind == "dec":
-            patch = Polygon([(x, n.top), (n.right, y), (x, n.bottom), (n.left, y)])
-        else:  # io
-            s = 0.16
-            patch = Polygon([(n.left + s, n.top), (n.right + s / 2, n.top), (n.right - s, n.bottom),
-                             (n.left - s / 2, n.bottom)])
-        patch.set(facecolor=FILL[kind], edgecolor=INK, linewidth=1.0, zorder=3)
-        self.ax.add_patch(patch)
-        self.ax.text(x, y, text, ha="center", va="center", fontsize=FS, color=INK, zorder=4, linespacing=1.3,
-                     fontweight="bold" if kind == "term" else "normal")
-        return n
-
-    def stack(self, x, y_top, specs, gap=0.14):
-        nodes, y = [], y_top
-        for kind, text, w, h in specs:
-            y -= h / 2
-            nodes.append(self.node(kind, x, y, w, h, text))
-            y -= h / 2 + gap
-        return nodes
-
-    def line(self, pts, arrow=True):
-        xs, ys = zip(*pts)
-        self.ax.plot(xs, ys, color=INK, linewidth=0.95, zorder=2, solid_capstyle="butt")
-        if arrow:
-            (x0, y0), (x1, y1) = pts[-2], pts[-1]
-            self.ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
-                             arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.95, mutation_scale=10,
-                                             shrinkA=0, shrinkB=0), zorder=5)
-
-    def chain(self, nodes):
-        for a, b in zip(nodes, nodes[1:]):
-            self.line([(a.x, a.bottom), (b.x, b.top)])
-
-    def label(self, x, y, text, ha="left", va="bottom"):
-        self.ax.text(x, y, text, ha=ha, va=va, fontsize=FS - 0.6, color=INK, zorder=6, fontweight="bold")
-
-    def save(self, name):
-        # Potong kanvas tepat di sekitar isi diagram.
-        self.fig.canvas.draw()
-        r = self.fig.canvas.get_renderer()
-        kotak = [a.get_window_extent(r) for a in self.ax.patches + self.ax.texts + self.ax.lines]
-        bb = Bbox.union(kotak).transformed(self.ax.transData.inverted())
-        x0, y0, x1, y1 = bb.x0 - 0.05, bb.y0 - 0.05, bb.x1 + 0.05, bb.y1 + 0.05
-        self.ax.set_xlim(x0, x1)
-        self.ax.set_ylim(y0, y1)
-        self.fig.set_size_inches(x1 - x0, y1 - y0)
-        self.fig.savefig(OUT / name, dpi=300, facecolor="white")
-        plt.close(self.fig)
-        print(f"tersimpan: {OUT / name} ({x1 - x0:.2f} x {y1 - y0:.2f} in)")
-
-
-def diagram_alur_penelitian():
-    W = 4.1
-    d = Diagram(6.3, 12)
-    X = 2.8
-    n = d.stack(X, 11.9, [
-        ("term", "Mulai", 1.2, 0.32),
-        ("io", "Dataset Online Retail II (dua lembar Excel)", 3.3, 0.36),
-        ("proc", "Pembersihan transaksi United Kingdom dan pembentukan keranjang", W, 0.36),
-        ("proc", "Pelabelan musim dan acara pada produk (LLM dan kata kunci)\n"
-                 "serta pemeriksaan kualitas label tanpa koreksi manual", W, 0.5),
-        ("proc", "Implementasi TIFU-KNN dasar dan berbasis pola musiman\n"
-                 "beserta pengujian unit", W, 0.5),
-        ("proc", "Validasi parameter pada Desember 2010 – Februari 2011,\nlalu parameter dibekukan", W, 0.5),
-        ("proc", "Tetapkan $t$ = awal bulan uji (Maret – November 2011);\n"
-                 "riwayat dan katalog hanya dari data sebelum $t$", W, 0.5),
-        ("proc", "Jalankan pembanding, metode usulan, ablasi, dan kontrol;\n"
-                 "hitung Recall@$K$ dan NDCG@$K$", W, 0.5),
-        ("dec", "Masih ada\nbulan uji?", 1.9, 0.7),
-        ("proc", "Rata-rata antarbulan, uji signifikansi,\ndan analisis hasil", W, 0.5),
-        ("proc", "Dashboard demonstrasi: LLM mengurutkan 30 kandidat teratas\n"
-                 "metode usulan dengan teknik prompting yang terdokumentasi;\n"
-                 "evaluasi pada sampel 30 pelanggan per bulan uji", W, 0.64),
-        ("term", "Selesai", 1.2, 0.32),
-    ])
-    d.chain(n)
-    dec, target = n[8], n[6]
-    xl = X + W / 2 + 0.35
-    d.line([(dec.right, dec.y), (xl, dec.y), (xl, target.y), (target.right, target.y)])
-    d.label(dec.right + 0.06, dec.y + 0.03, "Ya")
-    d.label(dec.x + 0.07, dec.bottom - 0.02, "Tidak", va="top")
-    d.save("gambar-3-1-alur-penelitian.png")
 
 
 # ------------------------------------------------------------------ data mentah
@@ -300,7 +190,6 @@ def main():
     parser.add_argument("--implementasi", type=Path, help="folder implementasi-v2 untuk menghitung ulang data lift")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    diagram_alur_penelitian()
     if args.dataset:
         mentah = ambil_data_mentah(args.dataset.resolve())
     elif DATA_MENTAH.is_file():

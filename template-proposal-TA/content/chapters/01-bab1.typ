@@ -38,9 +38,6 @@ Batasan masalah ditetapkan agar penelitian tetap terarah pada tujuan utamanya, y
 
 + Data yang digunakan adalah dataset Online Retail II @chen2012online periode Desember 2009--Desember 2011 yang dibatasi pada pelanggan United Kingdom agar seluruh pelanggan mengikuti musim dan kalender acara yang sama. Dataset ini tidak memuat profil pelanggan, seperti usia, jenis kelamin, atau lokasi.
 + Label terdiri atas empat musim meteorologi Inggris @metoffice2012seasons dan sembilan acara tahunan, yaitu Tahun Baru, Valentine, Hari Ibu, Paskah, Hari Ayah, Halloween, Bonfire Night, Natal, dan Boxing Day.
-+ Metode yang dikembangkan hanya TIFU-KNN dan tidak mencakup metode _deep learning_.
-+ LLM digunakan melalui _Application Programming Interface_ (API) tanpa pelatihan ulang dan tidak digunakan untuk menghitung skor rekomendasi.
-+ _Dashboard_ dibangun dengan Streamlit sebagai demonstrasi hasil eksperimen yang telah disimpan, bukan sebagai sistem yang terhubung langsung dengan toko _online_.
 
 == Tujuan
 
